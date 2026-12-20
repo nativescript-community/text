@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.7.0](https://github.com/nativescript-community/text/compare/v1.6.25...v1.7.0) (2026-12-20)
+
+### Features
+
+* **svelte5:** type the span attributes the plugin adds for svelte-check ([b690aa7](https://github.com/nativescript-community/text/commit/b690aa79dc3c13665958a0668b2391cea55da77d))
+
+### Bug Fixes
+
+* **ios:** preload DTCoreText fonts lazily ([32919b8](https://github.com/nativescript-community/text/commit/32919b83ba4808b1374d92448f65e9c7280693d9))
+
 ## [1.6.25](https://github.com/nativescript-community/text/compare/v1.6.24...v1.6.25) (2026-05-13)
 
 ### Bug Fixes
