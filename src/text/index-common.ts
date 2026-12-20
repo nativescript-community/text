@@ -28,6 +28,29 @@ declare module '@nativescript/core/ui/text-base' {
     }
 }
 
+/**
+ * The properties the plugin reads on a `Span` to render it, on top of the core ones.
+ * They are plain fields: the plugin picks them up when it builds the native string.
+ */
+export interface SpanProperties {
+    /** Html of the span (supported tags differ between iOS and Android), rendered instead of `text`. */
+    html?: string;
+    /** Color of the `<a>` links of the `html`. */
+    linkColor?: string | Color;
+    /** `none` hides the underline of the `<a>` links of the `html`. */
+    linkDecoration?: 'underline' | 'none';
+    /** Vertical alignment of the span in its line. Read on iOS, and on Android when drawing on a canvas. */
+    verticalAlignment?: SpanVerticalAlignment;
+    /** Vertical alignment of the span in its line, read on Android (it falls back on the one of the parent). */
+    verticalTextAlignment?: SpanVerticalAlignment;
+    /** Font size of the span as a multiple of the one of its parent (`1.5` is 50% bigger). */
+    relativeSize?: number;
+}
+
+declare module '@nativescript/core/ui/text-base/span' {
+    interface Span extends SpanProperties {}
+}
+
 export interface ObjectSpans extends Partial<Pick<LightFormattedString, keyof LightFormattedString>> {
     spans: any;
 }
@@ -120,6 +143,8 @@ export const cssProperty = (target: object, key: string | symbol) => {
 };
 
 export type VerticalTextAlignment = 'initial' | 'top' | 'middle' | 'bottom' | 'center';
+// the alignments the native renderers handle (`initial` keeps the default one)
+export type SpanVerticalAlignment = VerticalTextAlignment | 'text-top' | 'text-bottom' | 'super' | 'sub';
 
 export const verticalTextAlignmentConverter = makeParser<VerticalTextAlignment>(makeValidator<VerticalTextAlignment>('initial', 'top', 'middle', 'bottom', 'center'));
 export const verticalTextAlignmentProperty = new InheritedCssProperty<Style, VerticalTextAlignment>({
