@@ -311,7 +311,7 @@ export function overrideSpanAndFormattedString(useLightFormatString = true) {
         }
         oldImplAddView.call(this, view);
     };
-    const oldImplRemoveView = TextBase.prototype._addView;
+    const oldImplRemoveView = TextBase.prototype._removeView;
     TextBase.prototype._removeView = function (view) {
         if (view instanceof LightFormattedString) {
             return;
